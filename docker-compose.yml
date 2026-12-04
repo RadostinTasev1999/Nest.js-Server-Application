@@ -1,0 +1,45 @@
+
+services:
+  db: # This service sets up PostgreSQL database using postgres image From Docker
+    image: postgres:18
+    restart: always # the container will automatically restart if it crashes or is stopped.
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    container_name: postgresdb
+    volumes: 
+      - ./pgdata:/var/lib/postgresql # creates a named volume pgdata for storing the database data
+    ports:
+      - '5432:5432' # map the container port 5432 to the host port 5432
+  app: # This service builds a Docker image for the NestJS app using Dockerfile in the current directory
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nest-docker-postgres
+    environment:
+      - PORT=${PORT}
+    ports:
+      - '3000:3000' # map the container port to the host port 
+    depends_on:
+      - db
+    volumes:
+      - ./src:/app/src
+  pgadmin: # set up pgAdmin (web-based PostgreSQL admin tool), using dpage/pgadmin4 image from Docker
+    image: dpage/pgadmin4
+    restart: always
+    container_name: nest-pgadmin4
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=radostin.tasev22@gmail.com
+      - PGADMIN_DEFAULT_PASSWORD=tasev1904
+    ports:
+      - '5050:80' # map the container port 80 to the host port 5050
+    depends_on:
+      - db
+
+
+# docker compose up 
+# -> This command looks for the services specified in the docker-compose.yml and creates containers for them.
+# -> If the images required by those services are unavailable locally, Docker will pull them from Docker Hub
+#    or any other configured registry.
+# -> If the images are already available locally, Docker will use them instead of pulling them again.
