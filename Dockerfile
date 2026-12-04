@@ -1,8 +1,9 @@
-# Use official Node.js image as the base image
+# ! Instructions for Docker to assemble or build and image.
+# Specifies the base image for the Docker container
 FROM node:24
 
 # Set the working directory inside the container
-WORKDIR /src/main
+WORKDIR /src
 
 # Copy package.json and package-lock.json to the working directory
 COPY package*.json ./
@@ -20,4 +21,4 @@ RUN npm run build
 EXPOSE 3000
 
 # Command to run the application
-CMD ["node","dist/main"]
+CMD [ "npm", "run", "start:dev" ]
