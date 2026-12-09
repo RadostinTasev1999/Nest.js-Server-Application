@@ -44,6 +44,17 @@ $ npm run start:dev
 $ npm run start:prod
 ```
 
+### Database during development
+
+When running the NestJS app directly with `npm run start:dev`, stop the Compose app if it is running and start only PostgreSQL:
+
+```bash
+$ docker compose stop app
+$ docker compose up -d db
+```
+
+The host app connects to `localhost:5432`, which is published by Compose. The app container uses `db` as its database host, where that service name resolves on the Compose network. Alternatively, use `docker compose up` to run the app inside Docker; do not also run `npm run start:dev` on the host, since both apps use port 3000.
+
 ## Run tests
 
 ```bash
