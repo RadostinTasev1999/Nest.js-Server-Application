@@ -19,6 +19,7 @@ services:
     container_name: nest-docker-postgres
     environment:
       - PORT=${PORT}
+      - POSTGRES_HOST=db
     ports:
       - '3000:3000' # map the container port to the host port 
     depends_on:
