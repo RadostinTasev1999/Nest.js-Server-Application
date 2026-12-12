@@ -2,25 +2,8 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-import { FooterEntity } from './footer/entities/footer.entity.js';
-import { FooterModule } from './footer/footer.module.js';
-import { Header } from './header/entities/header.entity.js';
-import { HeaderModule } from './header/header.module.js';
-import { LandingpageEntity } from './landingpage/entities/landingpage.entity.js';
-import { LandingpageModule } from './landingpage/landingpage.module.js';
 import { ZipsModule } from './zips/zips.module.js';
-/*
-  -> TypeORM - Object-Relational Mapping (ORM) library for TypeScript and JavaScript
-             - Lets you interact with databases using classes, decorators and objects
-             - instead of writing raw SQL.
-             - Runs across Node.js browsers, mobile frameworks like React Native...
-             - Supports Active Record (models hold data and query methods)
-             - Supports Data Mapper (models stay clean and separate from query logic via repositories)
-             - Decorators & entities:
-                  -> Maps classes and properties to tables and columns using decorators like
-                     - @Entity(), @PRimaryGeneratedColumn(), @Column() plus relationship decorators
-                  -> 
-*/
+import { TransportquoteModule } from './transportquote/transportquote.module.js';
 
 @Module({
   imports: [
@@ -31,15 +14,13 @@ import { ZipsModule } from './zips/zips.module.js';
       username: 'admin',
       password: 'tasev1904',
       database: 'postgresdb', // -> provide connection details for the PostgreSQL server
-      entities: [Header, FooterEntity, LandingpageEntity], // -> use to specify the entities that the application uses (data models in the application and can be used to query the database)
+      entities: [], // -> use to specify the entities that the application uses (data models in the application and can be used to query the database)
       synchronize: true, // -> TypeORM will automatically generate database tables based on the entities
       logging:true,
       autoLoadEntities: true // -> we dynamically load entities
     }),
-    HeaderModule,
-    FooterModule,
-    LandingpageModule,
-    ZipsModule
+    ZipsModule,
+    TransportquoteModule
   ],
   controllers: [AppController],
   providers: [AppService],
