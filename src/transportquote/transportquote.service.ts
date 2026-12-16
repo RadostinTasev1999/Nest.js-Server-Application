@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { TransportquoteEntity } from './entities/transportquote.entity.js'
 import { TransportQuoteDto } from './dto/create-quote.dto.js';
+import { UpdateTransportquoteDto } from './dto/update-quote.dto.js';
 
 @Injectable()
 export class TransportquoteService {
@@ -26,11 +27,52 @@ export class TransportquoteService {
     return this.transportquoteRepository.save(transportQuote)
   }
 
-  async getSingleRecord(id: number){
+  async updateSingleQuote(updateQuoteDto: UpdateTransportquoteDto, id: number){
+      
 
+      await this.transportquoteRepository.update({ id },
+        {
+          transport_type: updateQuoteDto.transportType,
+          email: updateQuoteDto.email,
+          phone: updateQuoteDto.phone,
+          price: updateQuoteDto.price,
+          miles: updateQuoteDto.miles,
+          vehicle_condition: updateQuoteDto.condition
+        }
+      )
+
+      return { 
+        success: true,
+        message: `Transport Quote ${id} has been successfully updated!`
+      }
+
+      /*
+        Parameters in updateSingleQuote function are: {
+  transportType: 'open',
+  email: 'radostin@gmail.com',
+  phone: '(555) 321-2232',
+  price: 359,
+  miles: 335,
+  condition: 'running'
+} 17
+      */
+  }
+
+  async getSingleRecord(id: number){
+    // 21
     const record = await this.transportquoteRepository.findOneBy({ id })
 
     return record
+  }
+
+  async getTransportQuotePrice(id: number){
+
+    const quote_data = await this.transportquoteRepository.findOneBy({ id })
+    
+    const price = quote_data?.price
+
+    return price
+
   }
 
 }

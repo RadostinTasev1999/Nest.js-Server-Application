@@ -1,10 +1,13 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity('TransportQuote')
 export class TransportquoteEntity {
 
   @PrimaryGeneratedColumn({ type: 'integer' })
   id: number
+
+  @CreateDateColumn({ type: 'timestamptz' })
+  created_at: Date
 
   @Column({ type: 'character varying' })
   pickup_location: string
@@ -32,4 +35,24 @@ export class TransportquoteEntity {
 
   @Column({ type: 'character varying' })
   phone: string
+
+  @Column({ 
+    type: 'numeric', 
+    precision: 10,
+    nullable: true
+  })
+  price: string | null
+
+  @Column({ 
+    type: 'integer',
+    nullable: true
+   })
+  miles: number | null
+
+  @Column({ 
+    type: 'character varying',
+    length: 20,
+    nullable: true
+   })
+  vehicle_condition: string | null
 }
