@@ -1,9 +1,14 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { NestExpressApplication } from '@nestjs/platform-express';
+import { SeedService } from './seed/seed/seed.service.js';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  const seedService = app.get(SeedService)
+  await seedService.seedAdminTable();
+  await seedService.seedZipsTable()
+  
   // Enable CORS to allow requests from our Next.js frontend
   app.enableCors({
     origin: 'http://localhost:4000', // -> URL of the front-end
