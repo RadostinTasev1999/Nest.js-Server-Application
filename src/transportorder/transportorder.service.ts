@@ -10,6 +10,25 @@ export class TransportorderService {
 
   constructor(@InjectRepository(TransportOrderEntity) private readonly transportOrderRepository: Repository<TransportOrderEntity>){}
 
+  async getOrdersByLimit(limit: number) {
+
+    const records = await this.transportOrderRepository.find({
+      order: { created_at: 'DESC', id: 'DESC'},
+      take: limit
+    })
+
+    return records
+
+  }
+
+  async getOrdersCount(){
+    return this.transportOrderRepository.count()
+  }
+
+  async getAllOrders() {
+    return this.transportOrderRepository.find();
+  }
+
   async createOrder(quote_id: string, createOrderDto: CreateOrderDto){
 
     const formatBillingAddress = (address: CreateOrderDto['bookShipmentForm']['billingAddress']) => {
