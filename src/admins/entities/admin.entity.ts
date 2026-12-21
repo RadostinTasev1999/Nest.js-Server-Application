@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity({ name: 'Admins' })
 export class AdminEntity {
@@ -8,8 +8,9 @@ export class AdminEntity {
   })
   id: string
 
-  @Column({
-    type: 'timestamptz'
+  @CreateDateColumn({
+    type: 'timestamptz',
+    nullable: false
   })
   created_at: Date
 
