@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { Repository, IsNull, Not } from 'typeorm';
 import { TransportquoteEntity } from './entities/transportquote.entity.js'
 import { TransportQuoteDto } from './dto/create-quote.dto.js';
 import { UpdateTransportquoteDto } from './dto/update-quote.dto.js';
@@ -9,6 +9,39 @@ import { UpdateTransportquoteDto } from './dto/update-quote.dto.js';
 export class TransportquoteService {
   constructor(@InjectRepository(TransportquoteEntity) private readonly transportquoteRepository: Repository<TransportquoteEntity>){}
 
+  async getAllQuotes(){
+
+    return this.transportquoteRepository.find()
+  }
+
+  async getConfirmedQuotes() {
+
+    const [confirmedQuotes, confirmedQuotesCount] = await this.transportquoteRepository.findAndCountBy({
+      price: Not(IsNull()),
+      miles: Not(IsNull()),
+      vehicle_condition: Not(IsNull())
+    })
+
+    return confirmedQuotesCount
+
+  }
+
+  async getUnbookedQuotes(){
+
+    const unbooked_quotes = await this.transportquoteRepository.find({
+      where : {
+        price: IsNull(),
+        miles: IsNull(),
+        vehicle_condition: IsNull()
+      }
+    })
+
+    return unbooked_quotes
+  }
+
+  async getQuotesCount() {
+    return this.transportquoteRepository.count()
+  }
 
   async createSingleQuote(body: TransportQuoteDto){
 
