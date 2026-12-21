@@ -1,16 +1,15 @@
+import { AuthenticationModule } from '@nestjs/authentication';
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AdminsModule } from './admins/admins.module.js';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-import { ZipsModule } from './zips/zips.module.js';
-import { TransportquoteModule } from './transportquote/transportquote.module.js';
-import { TransportorderModule } from './transportorder/transportorder.module.js';
 import { AuthModule } from './auth/auth.module.js';
-import { AdminsModule } from './admins/admins.module.js';
 import { SeedModule } from './seed/seed.module.js';
-import { AuthenticationModule } from '@nestjs/authentication';
-import { SeedService } from './seed/seed/seed.service.js';
-import { ConfigModule } from '@nestjs/config';
+import { TransportorderModule } from './transportorder/transportorder.module.js';
+import { TransportquoteModule } from './transportquote/transportquote.module.js';
+import { ZipsModule } from './zips/zips.module.js';
 
 @Module({
   imports: [
@@ -36,7 +35,9 @@ import { ConfigModule } from '@nestjs/config';
     AuthModule,
     AdminsModule,
     SeedModule,
-    // AuthenticationModule.forRoot({})
+    AuthenticationModule.forRoot({
+      globalGuard: false
+    })
   ],
   controllers: [AppController],
   providers: [AppService],
