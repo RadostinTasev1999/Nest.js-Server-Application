@@ -1,9 +1,9 @@
 import { Column, Entity, PrimaryColumn, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity({ name: 'QuoteZips' })
-export class Zip {
+export class ZipEntity {
   @PrimaryColumn({ type: 'varchar', length: 10 })
-  id: number
+  id: string
   @Column({ type: 'varchar', length: 10 })
   zip: string
   @Column({ type: 'varchar', length: 100 })
@@ -15,7 +15,7 @@ export class Zip {
   @Column({ type: 'varchar', length: 30, nullable: true })
   type: string
   @Column({ type: 'varchar', length: 5, nullable: true })
-  county_fips: number
+  county_fips: string
   @Column({ type: 'varchar', length: 100, nullable: true })
   county_name: string
   @Column({ type: 'varchar', length: 5, array: true, nullable: true })
