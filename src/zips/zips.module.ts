@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { ZipsService } from './zips.service.js';
 import { ZipsController } from './zips.controller.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Zip } from './entities/zip.entity.js';
+import { ZipEntity } from './entities/zip.entity.js';
 
 /*
 TypeOrmModule.forFeature() -> defines which repositories have been created
@@ -14,7 +14,7 @@ TypeOrmModule.forFeature([...Entities]) imports TypeormModule provider coming fr
                                  
 */
 @Module({
-  imports: [TypeOrmModule.forFeature([Zip])], /* Define repositories */
+  imports: [TypeOrmModule.forFeature([ZipEntity])], /* Define repositories */
   controllers: [ZipsController],
   providers: [ZipsService],
 })
