@@ -4,22 +4,25 @@ import { TransportQuoteDto } from './dto/create-quote.dto.js';
 import { UpdateTransportquoteDto } from './dto/update-quote.dto.js';
 
 // GET: http://localhost:3030/transportquote/all
-@Controller('transportquote')
+// edit resource name to transportquotes
+// Get ('') -> index route
+@Controller('transportquotes')
 export class TransportquoteController {
   constructor(private readonly transportquoteService: TransportquoteService) {}
-
-@Get('all')
+// Fixed
+@Get('') 
 getAllQuotes(){
 
   try {
     const quotes = this.transportquoteService.getAllQuotes()
     return quotes
   } catch (error) {
-    throw new HttpException(`Server Error: ${error}`, HttpStatus.INTERNAL_SERVER_ERROR)
+    throw new HttpException('Server error', HttpStatus.INTERNAL_SERVER_ERROR); 
   }
   
 }
 
+// Fixed
 @Get('confirmed')
 async getConfirmedQuotes() {
   try {
@@ -29,11 +32,10 @@ async getConfirmedQuotes() {
   } catch (error) {
     throw new HttpException('Error retrieveing confirmed quotes count', HttpStatus.INTERNAL_SERVER_ERROR)
   }
-  
 
 }
 
-
+  // Fixed
   @Get('unbooked')
   async getUnbookedQuotes() {
     try {
@@ -44,7 +46,7 @@ async getConfirmedQuotes() {
         throw new HttpException('Error retrieveing unbooked quotes count', HttpStatus.INTERNAL_SERVER_ERROR)
     }
   }
-
+// Fixed
   @Get('count')
   getRecordsCount() {
 
@@ -53,33 +55,61 @@ async getConfirmedQuotes() {
 
       return transport_quotes
     } catch (error) {
-      throw new HttpException(`Server error: ${error}`,HttpStatus.INTERNAL_SERVER_ERROR)
+      throw new HttpException('Server Error',HttpStatus.INTERNAL_SERVER_ERROR)
     }
     
   }
 
-
+// Fixed
   @Get(':id')
   getSingleRecord(@Param('id') quoteId: number){
 
-    return this.transportquoteService.getSingleRecord(quoteId)
-  }
+    try {
+      const quote_record = this.transportquoteService.getSingleRecord(quoteId)
 
+      return quote_record
+    } catch (error) {
+      throw new HttpException('Server Error', HttpStatus.INTERNAL_SERVER_ERROR)
+    }
+     
+  }
+// Fixed
   @Get(':id/price')
   getTransportQuotePrice(@Param('id', ParseIntPipe) id: number){
 
-    return this.transportquoteService.getTransportQuotePrice(id)
+    try {
+     const quote_price = this.transportquoteService.getTransportQuotePrice(id)
+     return quote_price 
+    } catch (error) {
+      throw new HttpException('Server Error', HttpStatus.INTERNAL_SERVER_ERROR)
+    }
+     
   }
 
-
+  // Fixed
   @Post()
   createTransportQuote(@Body() createTransportQuoteDto: TransportQuoteDto){
-      return this.transportquoteService.createSingleQuote(createTransportQuoteDto)
-  }
-
+    try {
+     const new_quote = this.transportquoteService.createSingleQuote(createTransportQuoteDto)
+     return new_quote 
+    } catch (error) {
+      throw new HttpException('Server error', HttpStatus.INTERNAL_SERVER_ERROR)
+    }
+     
+    }
+  // http://localhost:3030/transportquotes/${quote_id}
+  // Fixed
   @Patch(':id')
   updateRecord(@Param('id') quoteId: number, @Body() updateTransportquoteDto: UpdateTransportquoteDto){
-    return this.transportquoteService.updateSingleQuote(updateTransportquoteDto, quoteId)
+    try {
+      const updated_quote = this.transportquoteService.updateSingleQuote(updateTransportquoteDto, quoteId)
+      return updated_quote
+    } catch (error) {
+      throw new HttpException('Server Error', HttpStatus.INTERNAL_SERVER_ERROR)
+    }  
+    
+  
+  
   }
 
 }
