@@ -3,11 +3,12 @@ import { TransportorderService } from './transportorder.service.js';
 import { CreateOrderDto } from './dto/create-order.dto.js';
 
 // GET: http://localhost:3030/transportorder/all
-@Controller('transportorder')
+@Controller('transportorders')
 export class TransportorderController {
   constructor(private readonly transportorderService: TransportorderService) {}
 
-  @Get('all')
+  // Fixed
+  @Get('')
    getAllOrders(){
 
     try {
@@ -15,11 +16,12 @@ export class TransportorderController {
 
       return orders
     } catch (error) {
-      throw new HttpException(`Server Error: ${error}`, HttpStatus.INTERNAL_SERVER_ERROR)
+      throw new HttpException('Server Error', HttpStatus.INTERNAL_SERVER_ERROR)
     }
   }
 
-  @Get()
+  // Fixed
+  @Get('recent')
   getRecentOrders(@Query('limit') limit: number) {
 
     try {
@@ -50,7 +52,15 @@ export class TransportorderController {
 
   @Post(':id')
   postTransportOrder(@Param('id') id: string ,@Body() createOrderDto: CreateOrderDto){
-    return this.transportorderService.createOrder(id, createOrderDto)
+
+    try {
+     const new_order = this.transportorderService.createOrder(id, createOrderDto)
+     
+     return new_order
+    } catch (error) {
+      throw new HttpException('Error creating order', HttpStatus.INTERNAL_SERVER_ERROR)
+    }
+     
   }
 
 }
