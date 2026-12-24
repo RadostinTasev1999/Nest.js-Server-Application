@@ -6,11 +6,6 @@ import { JwtService } from '@nestjs/jwt';
 
 type AdminLoginResponse = {
   accessToken: string;
-  tokenType: 'Bearer';
-  admin: {
-    id: string;
-    email: string;
-  };
 };
 
 @Injectable()
@@ -41,16 +36,10 @@ export class AuthService {
     if (!isValidPassword) {
       throw new UnauthorizedException('Invalid password');
     }
-    const payload = { email: admin_record.email, sub: admin_record.id }
-    // jwtService.sign() -> generates JWT from a subset of payload properties
-    // return the token as an object with access_token property
+    const payload = { sub: admin_record.email, id: admin_record.id }
+    
     return {
-      accessToken: this.jwtService.sign(payload),
-      tokenType: 'Bearer',
-      admin: {
-        id: payload.sub,
-        email: payload.email,
-      }
+      accessToken: this.jwtService.sign(payload)
     };
   }
 }
