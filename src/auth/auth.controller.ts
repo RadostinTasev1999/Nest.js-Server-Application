@@ -1,4 +1,4 @@
-import { Body, Controller } from '@nestjs/common';
+import { Body, Controller, HttpException, HttpStatus } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { Post } from '@nestjs/common';
 import { LoginDto } from './dto/login.dto.js';
@@ -10,6 +10,13 @@ export class AuthController {
 
   @Post('login')
   handleLogin(@Body() credentials: LoginDto) {
-    return this.authService.adminLogin(credentials);
+
+    try {
+     const login = this.authService.adminLogin(credentials);
+     return login
+    } catch (error) {
+      throw new HttpException('Server Error', HttpStatus.INTERNAL_SERVER_ERROR)
+    }
+    
   }
 }
