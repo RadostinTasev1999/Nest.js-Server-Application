@@ -8,5 +8,6 @@ import { TransportOrderEntity } from './entities/transportorder.entity.js';
   imports: [TypeOrmModule.forFeature([TransportOrderEntity])], // import TypeORM providers 
   controllers: [TransportorderController],
   providers: [TransportorderService],
+  exports: [TransportorderService]
 })
 export class TransportorderModule {}
