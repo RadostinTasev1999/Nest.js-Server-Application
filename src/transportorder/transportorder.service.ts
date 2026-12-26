@@ -10,6 +10,12 @@ export class TransportorderService {
 
   constructor(@InjectRepository(TransportOrderEntity) private readonly transportOrderRepository: Repository<TransportOrderEntity>){}
 
+  async getOrderByQuoteId(quoteId: string) {
+    return this.transportOrderRepository.findOneBy({
+      quote_id: quoteId
+    })
+  }
+
   async getOrdersByLimit(limit: number) {
 
     const records = await this.transportOrderRepository.find({
