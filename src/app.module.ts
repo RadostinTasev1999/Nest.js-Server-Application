@@ -10,6 +10,7 @@ import { SeedModule } from './seed/seed.module.js';
 import { TransportorderModule } from './transportorder/transportorder.module.js';
 import { TransportquoteModule } from './transportquote/transportquote.module.js';
 import { ZipsModule } from './zips/zips.module.js';
+import { TrackingModule } from './tracking/tracking.module.js';
 
 @Module({
   imports: [
@@ -37,7 +38,8 @@ import { ZipsModule } from './zips/zips.module.js';
     SeedModule,
     AuthenticationModule.forRoot({
       globalGuard: false
-    })
+    }),
+    TrackingModule
   ],
   controllers: [AppController],
   providers: [AppService],
