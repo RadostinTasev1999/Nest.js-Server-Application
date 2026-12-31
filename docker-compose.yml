@@ -22,6 +22,7 @@ services:
     container_name: nest-docker-postgres
     environment:
       - PORT=${PORT}
+      - LOCAL_HOST=db
       - POSTGRES_HOST=${POSTGRES_HOST}
       - ADMIN_EMAIL=${ADMIN_EMAIL}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
